@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radhe Krishna Mother Care Foundation | Bhiwani, Haryana</title>
+<meta name="description" content="Radhe Krishna Mother Care Foundation — Empowering lives through affordable computer education, beauty parlor training, and skill development in Bhiwani, Haryana since 2015.">
+<meta name="keywords" content="NGO Bhiwani, computer training Haryana, beauty parlor course, skill development, women empowerment, Radhe Krishna Mother Care Foundation">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ============================================
+   CSS VARIABLES & RESET
+   ============================================ */
+:root {
+  --peacock-blue: #006B6B;
+  --krishna-blue: #1A3A6B;
+  --deep-blue: #0D2340;
+  --golden: #D4A017;
+  --golden-light: #F2C94C;
+  --soft-white: #FDF8F0;
+  --white: #ffffff;
+  --text-muted: #a0b4c8;
+  --card-bg: rgba(255,255,255,0.06);
+  --glass-border: rgba(212, 160, 23, 0.25);
+  --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --shadow-gold: 0 0 20px rgba(212, 160, 23, 0.3);
+  --shadow-deep: 0 20px 60px rgba(0,0,0,0.4);
+  --nav-height: 80px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--deep-blue);
+  color: var(--soft-white);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; outline: none; }
+
+/* ============================================
+   PAGE SYSTEM
+   ============================================ */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--deep-blue); }
+::-webkit-scrollbar-thumb { background: var(--golden); border-radius: 3px; }
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  background: rgba(13, 35, 64, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212,160,23,0.15);
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  transition: var(--transition);
+}
+.navbar.scrolled {
+  background: rgba(13, 35, 64, 0.98);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+  border-bottom-color: rgba(212,160,23,0.3);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.nav-logo-icon {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--golden), var(--golden-light));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: var(--shadow-gold);
+  flex-shrink: 0;
+}
+.nav-logo-text { line-height: 1.2; }
+.nav-logo-text .main { font-family: 'Cinzel Decorative', serif; font-size: 0.85rem; color: var(--golden-light); display: block; }
+.nav-logo-text .sub { font-size: 0.65rem; color: var(--text-muted); display: block; }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; }
+.nav-link {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #cbd5e0;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  position: relative;
+  transition: var(--transition);
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 50%; right: 50%;
+  height: 2px;
+  background: var(--golden);
+  border-radius: 1px;
+  transition: var(--transition);
+}
+.nav-link:hover { color: var(--golden-light); }
+.nav-link:hover::after, .nav-link.active::after { left: 10%; right: 10%; }
+.nav-link.active { color: var(--golden-light); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--golden), var(--golden-light));
+  color: var(--deep-blue);
+  font-weight: 700;
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(212,160,23,0.3);
+  cursor: pointer;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(212,160,23,0.5); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+  background: none;
+}
+.hamburger span {
+  width: 24px; height: 2px;
+  background: var(--golden);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: var(--nav-height);
+  left: 0; right: 0;
+  background: rgba(13, 35, 64, 0.98);
+  backdrop-filter: blur(20px);
+  padding: 1.5rem;
+  z-index: 999;
+  border-bottom: 1px solid rgba(212,160,23,0.2);
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #cbd5e0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+.mobile-nav-link:hover, .mobile-nav-link.active {
+  color: var(--golden-light);
+  background: rgba(212,160,23,0.1);
+  border-color: rgba(212,160,23,0.2);
+}
+
+/* ============================================
+   ANIMATIONS & KEYFRAMES
+   ============================================ */
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+  50% { transform: translateY(-30px) rotate(15deg); opacity: 0.6; }
+  100% { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+}
+@keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes rotateReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(212,160,23,0.4); }
+  50% { box-shadow: 0 0 35px rgba(212,160,23,0.8), 0 0 60px rgba(212,160,23,0.3); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes peacockFloat1 {
+  0% { transform: translate(0,0) rotate(0deg); opacity: 0.08; }
+  33% { transform: translate(20px, -40px) rotate(20deg); opacity: 0.15; }
+  66% { transform: translate(-10px, -70px) rotate(-10deg); opacity: 0.08; }
+  100% { transform: translate(0, -100px) rotate(0deg); opacity: 0; }
+}
+@keyframes peacockFloat2 {
+  0% { transform: translate(0,0) rotate(5deg); opacity: 0.06; }
+  50% { transform: translate(-25px, -50px) rotate(-15deg); opacity: 0.12; }
+  100% { transform: translate(10px, -100px) rotate(5deg); opacity: 0; }
+}
+@keyframes waveGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(212,160,23,0.3); box-shadow: 0 0 0 rgba(212,160,23,0); }
+  50% { border-color: rgba(212,160,23,0.7); box-shadow: 0 0 20px rgba(212,160,23,0.2); }
+}
+@keyframes whatsappPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+  70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+/* Scroll animation classes */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-up:nth-child(2) { transition-delay: 0.1s; }
+.fade-up:nth-child(3) { transition-delay: 0.2s; }
+.fade-up:nth-child(4) { transition-delay: 0.3s; }
+.fade-up:nth-child(5) { transition-delay: 0.4s; }
+.fade-up:nth-child(6) { transition-delay: 0.5s; }
+.fade-up:nth-child(7) { transition-delay: 0.6s; }
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-height);
+  background: linear-gradient(135deg, var(--deep-blue) 0%, var(--krishna-blue) 40%, #0a4a6e 70%, var(--peacock-blue) 100%);
+  background-size: 300% 300%;
+  animation: waveGradient 12s ease infinite;
+}
+
+/* Mandala rings */
+.mandala-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(212,160,23,0.15);
+  pointer-events: none;
+}
+.mandala-ring-1 {
+  width: 700px; height: 700px;
+  top: 50%; left: 55%;
+  transform: translate(-50%, -50%);
+  border-width: 2px;
+  border-color: rgba(212,160,23,0.12);
+  animation: rotateSlow 40s linear infinite;
+  background: radial-gradient(circle, transparent 45%, rgba(212,160,23,0.03) 100%);
+}
+.mandala-ring-2 {
+  width: 520px; height: 520px;
+  top: 50%; left: 55%;
+  transform: translate(-50%, -50%);
+  border-color: rgba(242,201,76,0.1);
+  animation: rotateReverse 30s linear infinite;
+}
+.mandala-ring-3 {
+  width: 360px; height: 360px;
+  top: 50%; left: 55%;
+  transform: translate(-50%, -50%);
+  border-color: rgba(212,160,23,0.2);
+  animation: rotateSlow 20s linear infinite;
+}
+.mandala-ring-4 {
+  width: 200px; height: 200px;
+  top: 50%; left: 55%;
+  transform: translate(-50%, -50%);
+  border-color: rgba(212,160,23,0.35);
+  animation: rotateReverse 15s linear infinite;
+}
+/* Mandala dots */
+.mandala-ring::before {
+  content: '';
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--golden);
+  border-radius: 50%;
+  top: -4px; left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px rgba(212,160,23,0.6);
+}
+
+/* Peacock feathers */
+.feather-container { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.feather {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0;
+}
+.feather-1 { bottom: -50px; left: 8%; animation: peacockFloat1 8s ease-in infinite 0s; }
+.feather-2 { bottom: -50px; left: 18%; animation: peacockFloat2 10s ease-in infinite 1.5s; }
+.feather-3 { bottom: -50px; left: 35%; animation: peacockFloat1 7s ease-in infinite 3s; }
+.feather-4 { bottom: -50px; left: 70%; animation: peacockFloat2 9s ease-in infinite 2s; }
+.feather-5 { bottom: -50px; left: 85%; animation: peacockFloat1 11s ease-in infinite 0.5s; }
+.feather-6 { bottom: -50px; left: 50%; animation: peacockFloat2 8.5s ease-in infinite 4s; }
+
+/* Subtle mandala pattern bg */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 50%, transparent 30%, rgba(212,160,23,0.02) 31%, transparent 32%),
+                    radial-gradient(circle at 50% 50%, transparent 45%, rgba(212,160,23,0.02) 46%, transparent 47%),
+                    radial-gradient(circle at 50% 50%, transparent 60%, rgba(212,160,23,0.02) 61%, transparent 62%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+.hero-left { animation: fadeInUp 0.8s ease both; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(212,160,23,0.12);
+  border: 1px solid rgba(212,160,23,0.3);
+  border-radius: 30px;
+  font-size: 0.75rem;
+  color: var(--golden-light);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: borderGlow 3s ease-in-out infinite;
+}
+.hero-badge::before { content: '🏛️'; }
+
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  line-height: 1.25;
+  color: var(--white);
+  margin-bottom: 1.2rem;
+}
+.hero-title .golden-text {
+  color: var(--golden);
+  text-shadow: 0 0 30px rgba(212,160,23,0.6), 0 0 60px rgba(212,160,23,0.2);
+  display: block;
+}
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: #b8d4e8;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.hero-tagline {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.3px;
+}
+
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--golden), var(--golden-light));
+  color: var(--deep-blue);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(212,160,23,0.4);
+  display: inline-flex; align-items: center; gap: 8px;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(212,160,23,0.6); }
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover {
+  border-color: var(--golden);
+  color: var(--golden-light);
+  background: rgba(212,160,23,0.08);
+  transform: translateY(-3px);
+}
+
+/* Hero right — decorative card */
+.hero-right {
+  position: relative;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+.hero-emblem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-lotus-ring {
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  border: 2px solid rgba(212,160,23,0.25);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  animation: rotateSlow 25s linear infinite;
+  flex-shrink: 0;
+}
+.hero-lotus-inner {
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, rgba(212,160,23,0.2), rgba(26,58,107,0.8));
+  border: 2px solid rgba(212,160,23,0.4);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  font-size: 4rem;
+  animation: float 5s ease-in-out infinite;
+  box-shadow: 0 0 40px rgba(212,160,23,0.15), inset 0 0 40px rgba(212,160,23,0.05);
+}
+.hero-lotus-inner .lotus-emoji { display: block; filter: drop-shadow(0 0 10px rgba(212,160,23,0.6)); }
+.hero-lotus-inner span.lotus-year {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.75rem;
+  color: var(--golden-light);
+  margin-top: 8px;
+  letter-spacing: 2px;
+}
+
+/* Orbiting dots on ring */
+.hero-lotus-ring::before {
+  content: '🪷';
+  position: absolute;
+  top: -12px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+}
+.hero-lotus-ring::after {
+  content: '🪷';
+  position: absolute;
+  bottom: -12px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+}
+
+/* ============================================
+   STATS BAR
+   ============================================ */
+.stats-bar {
+  background: linear-gradient(135deg, var(--golden) 0%, var(--golden-light) 50%, var(--golden) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+  padding: 1.5rem 2rem;
+}
+.stats-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  text-align: center;
+}
+.stat-item { padding: 0.5rem; }
+.stat-number {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 900;
+  color: var(--deep-blue);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(13,35,64,0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.stat-divider {
+  width: 1px;
+  background: rgba(13,35,64,0.2);
+  margin: 0;
+  align-self: stretch;
+}
+
+/* ============================================
+   SECTION STYLES
+   ============================================ */
+.section { padding: 5rem 2rem; }
+.section-inner { max-width: 1280px; margin: 0 auto; }
+
+.section-header { text-align: center; margin-bottom: 3.5rem; }
+.section-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  background: rgba(212,160,23,0.1);
+  border: 1px solid rgba(212,160,23,0.3);
+  border-radius: 20px;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--golden-light);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.section-title span { color: var(--golden); }
+.section-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.golden-divider {
+  width: 80px; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--golden), transparent);
+  margin: 1.2rem auto;
+  border-radius: 2px;
+}
+
+/* ============================================
+   AFFILIATIONS SECTION
+   ============================================ */
+.affiliations-section {
+  background: linear-gradient(135deg, var(--deep-blue), var(--krishna-blue));
+  padding: 5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.affiliations-section::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,160,23,0.04) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  pointer-events: none;
+}
+.affiliations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.affiliation-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  cursor: default;
+}
+.affiliation-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212,160,23,0.6);
+  box-shadow: var(--shadow-gold);
+  background: rgba(255,255,255,0.08);
+}
+.affiliation-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+.affiliation-short {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.85rem;
+  color: var(--golden-light);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+.affiliation-full { font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; }
+
+/* ============================================
+   COURSES SECTION
+   ============================================ */
+.courses-section {
+  background: linear-gradient(180deg, #0a2038 0%, #0e2944 100%);
+  padding: 5rem 2rem;
+  position: relative;
+}
+/* dot pattern overlay */
+.courses-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+.course-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,160,23,0.15);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+.course-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(212,160,23,0.5);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(212,160,23,0.1);
+}
+.course-image {
+  height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+  font-size: 4rem;
+}
+.course-image.comp { background: linear-gradient(135deg, #0D2340, #1A3A6B, #006B6B); }
+.course-image.beauty { background: linear-gradient(135deg, #4a0e3c, #8B1E5F, #c45a8a); }
+.course-image.skill { background: linear-gradient(135deg, #1a4a0e, #2e7a1f, #4caf50); }
+.course-image::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1), transparent 60%);
+}
+.course-emoji { position: relative; z-index: 1; filter: drop-shadow(0 0 20px rgba(255,255,255,0.3)); }
+.course-tag {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: rgba(212,160,23,0.9);
+  color: var(--deep-blue);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  z-index: 2;
+}
+.course-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+.course-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+.course-desc { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.6; }
+.course-features { margin-bottom: 1.5rem; flex: 1; }
+.course-features li {
+  font-size: 0.8rem;
+  color: #8eafc7;
+  padding: 0.3rem 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.course-features li::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--golden);
+  flex-shrink: 0;
+}
+.btn-enroll {
+  background: transparent;
+  border: 1.5px solid var(--golden);
+  color: var(--golden-light);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 30px;
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 8px;
+  align-self: flex-start;
+}
+.btn-enroll:hover {
+  background: var(--golden);
+  color: var(--deep-blue);
+  transform: translateX(4px);
+}
+
+/* ============================================
+   MISSION BANNER
+   ============================================ */
+.mission-banner {
+  background: linear-gradient(135deg, var(--krishna-blue) 0%, var(--deep-blue) 100%);
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(212,160,23,0.15);
+  border-bottom: 1px solid rgba(212,160,23,0.15);
+}
+.mission-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(212,160,23,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.mission-quote-mark {
+  font-size: 6rem;
+  line-height: 0.5;
+  color: rgba(212,160,23,0.2);
+  font-family: 'Playfair Display', serif;
+  display: block;
+  margin-bottom: 1rem;
+}
+.mission-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: var(--white);
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.5;
+}
+.mission-attr {
+  font-size: 0.9rem;
+  color: var(--golden-light);
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid rgba(212,160,23,0.5);
+  color: var(--golden-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  transition: var(--transition);
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-ghost:hover {
+  background: rgba(212,160,23,0.1);
+  border-color: var(--golden);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ============================================
+   PAGE HERO (About/Faculty/Contact)
+   ============================================ */
+.page-hero {
+  background: linear-gradient(135deg, var(--deep-blue), var(--krishna-blue));
+  padding: calc(var(--nav-height) + 3rem) 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(212,160,23,0.15);
+}
+.page-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(212,160,23,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.page-hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--white);
+  margin-bottom: 0.75rem;
+  position: relative; z-index: 1;
+}
+.page-hero-title span { color: var(--golden); }
+.breadcrumb {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  position: relative; z-index: 1;
+}
+.breadcrumb span { color: var(--golden-light); }
+.breadcrumb a { cursor: pointer; transition: color 0.3s; }
+.breadcrumb a:hover { color: var(--golden-light); }
+
+/* ============================================
+   ABOUT PAGE
+   ============================================ */
+.about-section { background: linear-gradient(180deg, var(--deep-blue), #0b1e38); padding: 5rem 2rem; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+.profile-card {
+  position: sticky;
+  top: calc(var(--nav-height) + 1rem);
+  background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(212,160,23,0.04));
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+.profile-avatar {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--krishna-blue), var(--peacock-blue));
+  border: 3px solid var(--golden);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem;
+  margin: 0 auto 1.25rem;
+  box-shadow: var(--shadow-gold);
+}
+.profile-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+.profile-role {
+  font-size: 0.8rem;
+  color: var(--golden-light);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.profile-badges { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.profile-badge {
+  background: rgba(212,160,23,0.1);
+  border: 1px solid rgba(212,160,23,0.25);
+  color: var(--golden-light);
+  font-size: 0.72rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+.profile-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+.profile-stat { text-align: center; }
+.profile-stat-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.1rem;
+  color: var(--golden);
+  display: block;
+}
+.profile-stat-lbl { font-size: 0.62rem; color: var(--text-muted); line-height: 1.3; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.story-section {}
+.story-pull-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: var(--golden-light);
+  border-left: 3px solid var(--golden);
+  padding: 1rem 1.5rem;
+  background: rgba(212,160,23,0.05);
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+.story-text { font-size: 0.92rem; color: #a8bdd4; line-height: 1.85; margin-bottom: 1.25rem; }
+.highlight-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.highlight-box h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--golden-light);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.highlight-box p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+/* Objectives */
+.objectives-section {
+  background: linear-gradient(135deg, var(--krishna-blue), var(--deep-blue));
+  padding: 5rem 2rem;
+}
+.objectives-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; }
+.objective-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: var(--transition);
+  backdrop-filter: blur(8px);
+}
+.objective-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--golden);
+  box-shadow: var(--shadow-gold);
+  background: rgba(255,255,255,0.08);
+}
+.objective-icon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+.objective-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+.objective-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ============================================
+   FACULTY PAGE
+   ============================================ */
+.faculty-section { background: linear-gradient(180deg, var(--deep-blue), #0b1e38); padding: 5rem 2rem; }
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2rem;
+}
+.faculty-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,160,23,0.15);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.faculty-card:hover {
+  transform: translateY(-12px) rotateX(4deg);
+  border-color: rgba(212,160,23,0.5);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4), 0 0 30px rgba(212,160,23,0.15);
+}
+.faculty-photo {
+  height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  font-size: 4rem;
+  overflow: hidden;
+}
+.faculty-photo.blue-teal { background: linear-gradient(135deg, #0D2340, #006B6B); }
+.faculty-photo.purple-teal { background: linear-gradient(135deg, #3a0d6b, #006B6B); }
+.faculty-photo.pink-purple { background: linear-gradient(135deg, #6b0d3a, #8B1E5F); }
+.faculty-photo.green-teal { background: linear-gradient(135deg, #0d6b2a, #006B6B); }
+.faculty-photo.orange-brown { background: linear-gradient(135deg, #6b3a0d, #c45a2a); }
+.faculty-photo::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1), transparent 50%);
+}
+.exp-badge {
+  position: absolute;
+  bottom: 10px; right: 10px;
+  background: rgba(212,160,23,0.9);
+  color: var(--deep-blue);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+.faculty-info { padding: 1.5rem; }
+.faculty-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+.faculty-role {
+  font-size: 0.75rem;
+  color: var(--golden-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+}
+.faculty-divider { width: 40px; height: 2px; background: linear-gradient(90deg, var(--golden), transparent); margin-bottom: 0.75rem; }
+.faculty-bio { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+.join-banner {
+  background: linear-gradient(135deg, var(--krishna-blue), var(--deep-blue));
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 24px;
+  padding: 3rem;
+  text-align: center;
+  margin-top: 3rem;
+}
+.join-banner h3 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.4rem;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.join-banner p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* ============================================
+   CONTACT PAGE
+   ============================================ */
+.contact-section { background: linear-gradient(180deg, var(--deep-blue), #0b1e38); padding: 5rem 2rem; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.contact-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.contact-info p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem; }
+.contact-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,160,23,0.15);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: flex-start; gap: 1rem;
+  margin-bottom: 1rem;
+  transition: var(--transition);
+}
+.contact-card:hover { border-color: rgba(212,160,23,0.4); background: rgba(255,255,255,0.06); }
+.contact-card-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--golden), var(--golden-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(212,160,23,0.25);
+}
+.contact-card-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+.contact-card-value { font-size: 0.9rem; color: var(--white); font-weight: 500; }
+.contact-card-value a { color: var(--white); transition: color 0.3s; }
+.contact-card-value a:hover { color: var(--golden-light); }
+
+.contact-action-btns { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.btn-whatsapp {
+  background: #25D366;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+  text-decoration: none;
+}
+.btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(37,211,102,0.5); background: #20c55e; }
+.btn-call {
+  background: linear-gradient(135deg, var(--krishna-blue), var(--peacock-blue));
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 15px rgba(26,58,107,0.4);
+  text-decoration: none;
+}
+.btn-call:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(26,58,107,0.6); }
+
+/* Form */
+.contact-form-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,160,23,0.15);
+  border-radius: 24px;
+  padding: 2.5rem;
+  backdrop-filter: blur(10px);
+}
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.form-subtitle { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 2rem; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.87rem;
+  transition: var(--transition);
+  outline: none;
+  appearance: none;
+}
+.form-group select option { background: var(--deep-blue); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--golden);
+  background: rgba(212,160,23,0.05);
+  box-shadow: 0 0 0 3px rgba(212,160,23,0.1);
+}
+.form-group input.error, .form-group select.error { border-color: #e74c3c; }
+.error-msg { font-size: 0.72rem; color: #e74c3c; margin-top: 4px; display: none; }
+.error-msg.show { display: block; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.btn-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--golden), var(--golden-light));
+  color: var(--deep-blue);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.9rem;
+  border-radius: 12px;
+  transition: var(--transition);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212,160,23,0.4); }
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 2rem;
+}
+.form-success.show { display: block; }
+.form-success .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+.form-success h4 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 0.5rem; }
+.form-success p { font-size: 0.85rem; color: var(--text-muted); }
+
+/* Map */
+.map-section { padding: 0 2rem 5rem; background: linear-gradient(180deg, #0b1e38, var(--deep-blue)); }
+.map-inner { max-width: 1280px; margin: 0 auto; }
+.map-container {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(212,160,23,0.2);
+  box-shadow: var(--shadow-deep);
+}
+.map-container iframe { width: 100%; height: 400px; display: block; filter: sepia(0.2) saturate(0.8); }
+.map-label {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  background: linear-gradient(180deg, #07182c, #050f1e);
+  border-top: 2px solid var(--golden);
+  padding: 4rem 2rem 0;
+}
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+}
+.footer-brand {}
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; cursor: pointer; }
+.footer-logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--golden), var(--golden-light));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.footer-logo-text {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.75rem;
+  color: var(--golden-light);
+}
+.footer-desc { font-size: 0.8rem; color: #6a8aaa; line-height: 1.7; margin-bottom: 1.25rem; }
+.footer-trust-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+.trust-badge {
+  background: rgba(212,160,23,0.08);
+  border: 1px solid rgba(212,160,23,0.2);
+  color: var(--golden-light);
+  font-size: 0.62rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.footer-socials { display: flex; gap: 0.75rem; }
+.social-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+}
+.social-icon:hover { background: var(--golden); border-color: var(--golden); color: var(--deep-blue); transform: translateY(-3px); }
+
+.footer-col h4 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.8rem;
+  color: var(--golden-light);
+  letter-spacing: 1px;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(212,160,23,0.15);
+}
+.footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-link {
+  font-size: 0.8rem;
+  color: #6a8aaa;
+  cursor: pointer;
+  transition: color 0.3s;
+  display: flex; align-items: center; gap: 6px;
+}
+.footer-link:hover { color: var(--golden-light); }
+.footer-link::before { content: '›'; color: var(--golden); font-size: 1rem; }
+
+.footer-contact-item {
+  font-size: 0.78rem;
+  color: #6a8aaa;
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+.footer-contact-item i { color: var(--golden); margin-top: 3px; flex-shrink: 0; font-size: 0.75rem; }
+.footer-contact-item a { color: #6a8aaa; transition: color 0.3s; }
+.footer-contact-item a:hover { color: var(--golden-light); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.footer-bottom p { font-size: 0.75rem; color: #3d5570; }
+.footer-bottom p a { color: var(--golden-light); }
+.footer-dev { font-size: 0.72rem; color: #2d3f55; }
+
+/* ============================================
+   FLOATING WHATSAPP
+   ============================================ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 12px 20px 12px 16px;
+  border-radius: 50px;
+  box-shadow: 0 6px 25px rgba(37,211,102,0.4);
+  animation: whatsappPulse 2.5s ease-in-out infinite;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.whatsapp-float:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 12px 35px rgba(37,211,102,0.6);
+}
+.whatsapp-float i { font-size: 1.25rem; }
+.whatsapp-text { white-space: nowrap; }
+
+/* ============================================
+   TOAST
+   ============================================ */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  background: linear-gradient(135deg, var(--krishna-blue), var(--deep-blue));
+  border: 1px solid rgba(212,160,23,0.3);
+  color: var(--white);
+  padding: 0.9rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-deep);
+  z-index: 9998;
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.toast.show { transform: translateX(0); }
+.toast .toast-icon { color: var(--golden-light); margin-right: 6px; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero-right { display: none; }
+  .hero-buttons { justify-content: center; }
+  .about-grid { grid-template-columns: 1fr; }
+  .profile-card { position: static; max-width: 350px; margin: 0 auto; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-lotus-ring { width: 260px; height: 260px; }
+  .hero-lotus-inner { width: 180px; height: 180px; font-size: 3rem; }
+  .whatsapp-text { display: none; }
+  .whatsapp-float { padding: 14px; border-radius: 50%; }
+}
+@media (max-width: 480px) {
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .hero-title { font-size: 1.4rem; }
+  .affiliation-card { padding: 1.25rem 1rem; }
+  .page-hero { padding: calc(var(--nav-height) + 2rem) 1.25rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="nav-logo-icon">🪷</div>
+      <div class="nav-logo-text">
+        <span class="main">Radhe Krishna MCF</span>
+        <span class="sub">Est. 2015 · Bhiwani, Haryana</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link active" onclick="showPage('home')" id="nav-home">Home</a>
+      <a class="nav-link" onclick="showPage('about')" id="nav-about">About Us</a>
+      <a class="nav-link" onclick="showPage('faculty')" id="nav-faculty">Faculty</a>
+      <a class="nav-link" onclick="showPage('contact')" id="nav-contact">Contact</a>
+      <a class="nav-cta" onclick="showPage('contact')">✨ Enroll Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mobile-nav-link" onclick="showPage('home');toggleMenu()">🏠 Home</a>
+  <a class="mobile-nav-link" onclick="showPage('about');toggleMenu()">ℹ️ About Us</a>
+  <a class="mobile-nav-link" onclick="showPage('faculty');toggleMenu()">👨‍🏫 Faculty</a>
+  <a class="mobile-nav-link" onclick="showPage('contact');toggleMenu()">📞 Contact</a>
+  <a class="mobile-nav-link" onclick="showPage('contact');toggleMenu()" style="background:rgba(212,160,23,0.1);border-color:rgba(212,160,23,0.3);color:var(--golden-light)">✨ Enroll Now</a>
+</div>
+
+<!-- ===================== FLOATING WHATSAPP ===================== -->
+<a class="whatsapp-float" href="https://wa.me/919138141777?text=Namaste%20Mamta%20Ji%2C%20I%20want%20to%20know%20more%20about%20your%20courses." target="_blank" rel="noopener">
+  <i class="fa-brands fa-whatsapp"></i>
+  <span class="whatsapp-text">Chat with Mamta Ji</span>
+</a>
+
+<!-- Toast -->
+<div class="toast" id="toast"><span class="toast-icon">✅</span> <span id="toastMsg">Action completed!</span></div>
+
+<!-- ===================== PAGE: HOME ===================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="mandala-ring mandala-ring-1"></div>
+    <div class="mandala-ring mandala-ring-2"></div>
+    <div class="mandala-ring mandala-ring-3"></div>
+    <div class="mandala-ring mandala-ring-4"></div>
+    <div class="feather-container">
+      <span class="feather feather-1">🪷</span>
+      <span class="feather feather-2">🦚</span>
+      <span class="feather feather-3">🪷</span>
+      <span class="feather feather-4">🦚</span>
+      <span class="feather feather-5">🪷</span>
+      <span class="feather feather-6">🦚</span>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">Est. 2015 · NGO Reg. Bhiwani, Haryana</div>
+        <h1 class="hero-title">
+          <span class="golden-text">Radhe Krishna</span>
+          Mother Care Foundation
+        </h1>
+        <p class="hero-subtitle">"Empowering Lives Through Education & Skill Development"</p>
+        <p class="hero-tagline">🌸 Affordable Computer Learning & Beauty Parlor Training for All</p>
+        <div class="hero-buttons">
+          <a class="btn-primary" onclick="showPage('contact')">✨ Join Now</a>
+          <a class="btn-outline" onclick="showPage('contact')">📞 Contact Us</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-emblem">
+          <div class="hero-lotus-ring">
+            <div class="hero-lotus-inner">
+              <span class="lotus-emoji">🪷</span>
+              <span class="lotus-year">Est. 2015</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item fade-up">
+        <span class="stat-number" data-target="500">0</span>
+        <span class="stat-label">Students Trained</span>
+      </div>
+      <div class="stat-item fade-up">
+        <span class="stat-number" data-target="9">0</span>
+        <span class="stat-label">Years of Service</span>
+      </div>
+      <div class="stat-item fade-up">
+        <span class="stat-number" data-target="7">0</span>
+        <span class="stat-label">Affiliations</span>
+      </div>
+      <div class="stat-item fade-up">
+        <span class="stat-number" data-target="3">0</span>
+        <span class="stat-label">Core Programs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AFFILIATIONS -->
+  <section class="affiliations-section">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-badge">🏅 Recognition</div>
+        <h2 class="section-title">Affiliated & <span>Recognized By</span></h2>
+        <div class="golden-divider"></div>
+        <p class="section-subtitle">Trusted and certified by leading government and international bodies</p>
+      </div>
+      <div class="affiliations-grid">
+        <div class="affiliation-card fade-up">
+          <span class="affiliation-icon">🇮🇳</span>
+          <span class="affiliation-short">Digital India</span>
+          <span class="affiliation-full">Government of India Digital Mission</span>
+        </div>
+        <div class="affiliation-card fade-up">
+          <span class="affiliation-icon">🏭</span>
+          <span class="affiliation-short">MSME</span>
+          <span class="affiliation-full">Ministry of Micro, Small & Medium Enterprises</span>
+        </div>
+        <div class="affiliation-card fade-up">
+          <span class="affiliation-icon">⚖️</span>
+          <span class="affiliation-short">MCA</span>
+          <span class="affiliation-full">Ministry of Corporate Affairs, Govt. of India</span>
+        </div>
+        <div class="affiliation-card fade-up">
+          <span class="affiliation-icon">📋</span>
+          <span class="affiliation-short">NITI Aayog</span>
+          <span class="affiliation-full">National Institution for Transforming India</span>
+        </div>
+        <div class="affiliation-card fade-up">
+          <span class="affiliation-icon">🏅</span>
+          <span class="affiliation-short">ISO 9001:2015</span>
+          <span class="affiliation-full">International Certified Organisation</span>
+        </div>
+        <div class="affiliation-card fade-up">
+          <span class="affiliation-icon">💻</span>
+          <span class="affiliation-short">NURCLM</span>
+          <span class="affiliation-full">National Urban Rural Computer Literacy Mission</span>
+        </div>
+        <div class="affiliation-card fade-up">
+          <span class="affiliation-icon">🎯</span>
+          <span class="affiliation-short">SSC India</span>
+          <span class="affiliation-full">Skill Sector Council of India</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section class="courses-section">
+    <div class="section-inner">
+      <div class="section-header fade-up" style="color:var(--white)">
+        <div class="section-badge">📚 Programs</div>
+        <h2 class="section-title">Our <span>Training Courses</span></h2>
+        <div class="golden-divider"></div>
+        <p class="section-subtitle">Practical, affordable skill programs designed for real-world success</p>
+      </div>
+      <div class="courses-grid">
+        <div class="course-card fade-up">
+          <div class="course-image comp">
+            <span class="course-emoji">💻</span>
+            <span class="course-tag">Most Popular</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Computer Learning Program</h3>
+            <p class="course-desc">Master essential computer skills to unlock digital opportunities and government job readiness.</p>
+            <ul class="course-features">
+              <li>MS Office (Word, Excel, PowerPoint)</li>
+              <li>Internet & Email Basics</li>
+              <li>Tally ERP & Accounting</li>
+              <li>Typing Speed Training</li>
+              <li>Data Entry & Office Skills</li>
+            </ul>
+            <a class="btn-enroll" onclick="showPage('contact')">Enroll Now →</a>
+          </div>
+        </div>
+        <div class="course-card fade-up">
+          <div class="course-image beauty">
+            <span class="course-emoji">💄</span>
+            <span class="course-tag">By Poonam</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Beauty Parlor Training</h3>
+            <p class="course-desc">Professional beauty training to launch your own salon or find lucrative employment.</p>
+            <ul class="course-features">
+              <li>Hair Styling & Cutting</li>
+              <li>Facial & Skin Care Treatments</li>
+              <li>Bridal Makeup Artistry</li>
+              <li>Mehendi Design</li>
+              <li>Salon Management</li>
+            </ul>
+            <a class="btn-enroll" onclick="showPage('contact')">Enroll Now →</a>
+          </div>
+        </div>
+        <div class="course-card fade-up">
+          <div class="course-image skill">
+            <span class="course-emoji">🧵</span>
+            <span class="course-tag">Women First</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Skill Development Programs</h3>
+            <p class="course-desc">Empowering women through traditional crafts, modern tailoring, and entrepreneurship.</p>
+            <ul class="course-features">
+              <li>Sewing & Tailoring</li>
+              <li>Embroidery & Crafts</li>
+              <li>Women Empowerment Workshops</li>
+              <li>Entrepreneurship Basics</li>
+              <li>Self-Employment Guidance</li>
+            </ul>
+            <a class="btn-enroll" onclick="showPage('contact')">Enroll Now →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION BANNER -->
+  <section class="mission-banner">
+    <div class="section-inner">
+      <span class="mission-quote-mark">"</span>
+      <blockquote class="mission-quote">
+        Education & Skills should not be a privilege, but a right for everyone.
+      </blockquote>
+      <p class="mission-attr">— Mamta Rajput, Managing Director</p>
+      <button class="btn-ghost" onclick="showPage('about')">Read Her Story →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER on Home Page -->
+  <div id="footer-home"></div>
+</div>
+
+<!-- ===================== PAGE: ABOUT ===================== -->
+<div class="page" id="page-about">
+  <section class="page-hero">
+    <div class="golden-divider" style="margin-bottom:1rem;"></div>
+    <h1 class="page-hero-title">About <span>Us</span></h1>
+    <div class="breadcrumb">
+      <a onclick="showPage('home')">Home</a>
+      <span>›</span>
+      <span>About Us</span>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="section-inner">
+      <div class="about-grid">
+        <!-- Profile Card -->
+        <div class="profile-card fade-up">
+          <div class="profile-avatar">👩</div>
+          <h3 class="profile-name">Mamta Rajput</h3>
+          <p class="profile-role">Managing Director & Founder</p>
+          <div class="profile-badges">
+            <span class="profile-badge">🏛 Founder — 2015</span>
+            <span class="profile-badge">🌸 Social Reformer</span>
+            <span class="profile-badge">📚 Educator & Mentor</span>
+          </div>
+          <div class="golden-divider"></div>
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <span class="profile-stat-num">500+</span>
+              <span class="profile-stat-lbl">Students</span>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat-num">9+</span>
+              <span class="profile-stat-lbl">Years</span>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat-num">7+</span>
+              <span class="profile-stat-lbl">Awards</span>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;">
+            <a class="btn-whatsapp" href="https://wa.me/919138141777?text=Namaste%20Mamta%20Ji" target="_blank" style="justify-content:center;font-size:0.8rem;">
+              <i class="fa-brands fa-whatsapp"></i> Connect on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Story -->
+        <div class="story-section fade-up">
+          <div class="section-badge" style="margin-bottom:1rem;">🌸 Her Journey</div>
+          <h2 class="section-title" style="text-align:left;margin-bottom:1.5rem;">A Vision Born from <span>Faith & Purpose</span></h2>
+          <div class="golden-divider" style="margin:0 0 1.5rem 0;"></div>
+
+          <blockquote class="story-pull-quote">
+            "With faith in Radhe Krishna and love for the underprivileged, I began this journey — not knowing where it would lead, but trusting that service to others is the highest calling."
+          </blockquote>
+
+          <p class="story-text">
+            In 2015, in the bustling city of Bhiwani, Haryana, a dream was born in the heart of a determined woman named Mamta Rajput. What began as a small initiative in a single rented room with borrowed furniture and limited resources has today grown into a beacon of hope for hundreds of underprivileged families across the region.
+          </p>
+
+          <div class="highlight-box fade-up">
+            <h4>🌱 The Humble Beginning</h4>
+            <p>The early days were far from easy. Mamta faced financial hardships, lack of proper infrastructure, social skepticism, and the immense challenge of convincing families — especially in conservative circles — to allow their daughters and wives to step out and learn. But her unwavering faith in Radhe Krishna and her commitment to the cause kept her moving forward, one student at a time.</p>
+          </div>
+
+          <p class="story-text">
+            The foundation started with a simple computer literacy program, aimed at bridging the digital divide that was leaving rural and semi-urban youth behind. She understood that in today's digital economy, computer skills are not a luxury — they are a lifeline. With empathy at the core of her approach, she kept courses affordable, often accommodating students from very humble financial backgrounds.
+          </p>
+
+          <p class="story-text">
+            As the word spread, more women came forward — eager to learn beauty and salon skills, tailoring, and embroidery. Mamta expanded the foundation's programs to include a professional Beauty Parlor Training course under the mentorship of expert trainer Poonam, and a comprehensive Skill Development Program focused on sewing, tailoring, and women's entrepreneurship.
+          </p>
+
+          <div class="highlight-box fade-up">
+            <h4>🏆 The Impact Today</h4>
+            <p>Today, Radhe Krishna Mother Care Foundation stands tall with 500+ trained students, affiliations with Digital India, MSME, MCA, NITI Aayog, ISO 9001:2015 certification, NURCLM, and the Skill Sector Council of India. Many of Mamta Ji's students now run their own salons, hold government jobs, and support their families — living proof that opportunity changes lives.</p>
+          </div>
+
+          <p class="story-text">
+            Mamta Rajput's vision has always extended beyond just training. She envisions a society where every woman, regardless of her socioeconomic background, has access to quality education and skill development. A society where skills become the currency of independence, and learning becomes the tool of liberation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objectives -->
+  <section class="objectives-section">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-badge">🎯 Our Purpose</div>
+        <h2 class="section-title">NGO <span>Objectives</span></h2>
+        <div class="golden-divider"></div>
+        <p class="section-subtitle">Four pillars that define our mission and guide our every action</p>
+      </div>
+      <div class="objectives-grid">
+        <div class="objective-card fade-up">
+          <span class="objective-icon">📚</span>
+          <h3 class="objective-title">Affordable Education</h3>
+          <p class="objective-desc">Providing high-quality computer and skill training at costs accessible to every family, regardless of income level.</p>
+        </div>
+        <div class="objective-card fade-up">
+          <span class="objective-icon">👩‍🎓</span>
+          <h3 class="objective-title">Women Empowerment</h3>
+          <p class="objective-desc">Building confidence, capability, and financial independence for women through structured learning and mentorship programs.</p>
+        </div>
+        <div class="objective-card fade-up">
+          <span class="objective-icon">💻</span>
+          <h3 class="objective-title">Digital Literacy</h3>
+          <p class="objective-desc">Bridging the digital divide by equipping rural and semi-urban youth with essential computer and internet skills.</p>
+        </div>
+        <div class="objective-card fade-up">
+          <span class="objective-icon">🌱</span>
+          <h3 class="objective-title">Self-Reliant Youth</h3>
+          <p class="objective-desc">Cultivating entrepreneurial mindset and self-reliance among youth so they can create opportunities rather than wait for them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-about"></div>
+</div>
+
+<!-- ===================== PAGE: FACULTY ===================== -->
+<div class="page" id="page-faculty">
+  <section class="page-hero">
+    <div class="golden-divider" style="margin-bottom:1rem;"></div>
+    <h1 class="page-hero-title">Our <span>Faculty</span></h1>
+    <div class="breadcrumb">
+      <a onclick="showPage('home')">Home</a>
+      <span>›</span>
+      <span>Faculty</span>
+    </div>
+  </section>
+
+  <section class="faculty-section">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-badge">👨‍🏫 Meet the Team</div>
+        <h2 class="section-title">Dedicated <span>Educators</span></h2>
+        <div class="golden-divider"></div>
+        <p class="section-subtitle">Our passionate faculty brings expertise, warmth, and dedication to every student's journey</p>
+      </div>
+      <div class="faculty-grid">
+        <div class="faculty-card fade-up">
+          <div class="faculty-photo blue-teal">
+            <span>👨‍💼</span>
+            <span class="exp-badge">3–4 Yrs Exp</span>
+          </div>
+          <div class="faculty-info">
+            <h3 class="faculty-name">Aryan</h3>
+            <p class="faculty-role">Foundation Incharge</p>
+            <div class="faculty-divider"></div>
+            <p class="faculty-bio">Manages the overall operations and administration of the foundation, ensuring smooth functioning and student welfare across all programs.</p>
+          </div>
+        </div>
+        <div class="faculty-card fade-up">
+          <div class="faculty-photo purple-teal">
+            <span>👨‍🎨</span>
+            <span class="exp-badge">3–4 Yrs Exp</span>
+          </div>
+          <div class="faculty-info">
+            <h3 class="faculty-name">Aryan</h3>
+            <p class="faculty-role">Editor Team Incharge</p>
+            <div class="faculty-divider"></div>
+            <p class="faculty-bio">Heads the editorial and content team, managing digital communications, certificates, and creative materials for the foundation.</p>
+          </div>
+        </div>
+        <div class="faculty-card fade-up">
+          <div class="faculty-photo pink-purple">
+            <span>👩‍🏫</span>
+            <span class="exp-badge">3–4 Yrs Exp</span>
+          </div>
+          <div class="faculty-info">
+            <h3 class="faculty-name">Ravina</h3>
+            <p class="faculty-role">Swing Machine Incharge</p>
+            <div class="faculty-divider"></div>
+            <p class="faculty-bio">Expert in sewing, tailoring, and embroidery. Ravina guides students through practical hands-on sessions with care and precision.</p>
+          </div>
+        </div>
+        <div class="faculty-card fade-up">
+          <div class="faculty-photo green-teal">
+            <span>👨‍💻</span>
+            <span class="exp-badge">3–4 Yrs Exp</span>
+          </div>
+          <div class="faculty-info">
+            <h3 class="faculty-name">Sumit</h3>
+            <p class="faculty-role">Computer Incharge</p>
+            <div class="faculty-divider"></div>
+            <p class="faculty-bio">Leads the computer literacy program with a patient, structured teaching approach covering MS Office, Tally, typing, and more.</p>
+          </div>
+        </div>
+        <div class="faculty-card fade-up">
+          <div class="faculty-photo orange-brown">
+            <span>💄</span>
+            <span class="exp-badge">3–4 Yrs Exp</span>
+          </div>
+          <div class="faculty-info">
+            <h3 class="faculty-name">Poonam</h3>
+            <p class="faculty-role">Beauty Parlor Incharge</p>
+            <div class="faculty-divider"></div>
+            <p class="faculty-bio">Certified beauty professional who trains students in hair styling, bridal makeup, facial treatments, and salon management techniques.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Join Banner -->
+      <div class="join-banner fade-up">
+        <h3>🌸 Join Our Mission</h3>
+        <p>Passionate about education and social impact? Become a part of the Radhe Krishna Mother Care Foundation family and help transform lives.</p>
+        <a class="btn-primary" onclick="showPage('contact')" style="display:inline-flex;cursor:pointer;">📞 Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-faculty"></div>
+</div>
+
+<!-- ===================== PAGE: CONTACT ===================== -->
+<div class="page" id="page-contact">
+  <section class="page-hero">
+    <div class="golden-divider" style="margin-bottom:1rem;"></div>
+    <h1 class="page-hero-title">Contact <span>Us</span></h1>
+    <div class="breadcrumb">
+      <a onclick="showPage('home')">Home</a>
+      <span>›</span>
+      <span>Contact</span>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <!-- Info -->
+        <div class="contact-info fade-up">
+          <h3>Get in Touch</h3>
+          <p>We're here to answer your questions about our courses, admissions, and programs. Reach out anytime!</p>
+
+          <div class="contact-card">
+            <div class="contact-card-icon">📍</div>
+            <div>
+              <div class="contact-card-label">Address</div>
+              <div class="contact-card-value">Kount Road, Mini Bypass, 2nd Floor,<br>Nidhi Mega Market, Bhiwani,<br>Haryana, India</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon">📞</div>
+            <div>
+              <div class="contact-card-label">Phone — Mamta Rajput (M.D.)</div>
+              <div class="contact-card-value"><a href="tel:+919138141777">+91 91381 41777</a></div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon">✉️</div>
+            <div>
+              <div class="contact-card-label">Email</div>
+              <div class="contact-card-value"><a href="mailto:radhekrishnamcf@gmail.com">radhekrishnamcf@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon">🕐</div>
+            <div>
+              <div class="contact-card-label">Working Hours</div>
+              <div class="contact-card-value">Monday – Saturday: 9:00 AM – 6:00 PM</div>
+            </div>
+          </div>
+
+          <div class="contact-action-btns">
+            <a class="btn-whatsapp" href="https://wa.me/919138141777?text=Namaste%20Mamta%20Ji%2C%20I%20want%20to%20know%20more%20about%20your%20courses." target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp Now
+            </a>
+            <a class="btn-call" href="tel:+919138141777">
+              <i class="fa-solid fa-phone"></i> Call Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-card fade-up">
+          <div id="contactForm">
+            <h3 class="form-title">Send Us a Message</h3>
+            <p class="form-subtitle">Fill in your details and we'll get back to you within 24 hours.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your Name *</label>
+                <input type="text" id="fname" placeholder="Enter your name">
+                <div class="error-msg" id="fname-err">Name is required</div>
+              </div>
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX">
+                <div class="error-msg" id="fphone-err">Valid phone number required</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="femail" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label>Course of Interest</label>
+              <select id="fcourse">
+                <option value="">— Select a Course —</option>
+                <option>Computer Learning Program</option>
+                <option>Beauty Parlor Training</option>
+                <option>Skill Development Program</option>
+                <option>Other / General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea id="fmessage" placeholder="Tell us anything you'd like to know..."></textarea>
+            </div>
+            <button class="btn-submit" onclick="submitForm()">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </div>
+
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">🪷</div>
+            <h4>Message Sent!</h4>
+            <p>Thank you for reaching out. Mamta Ji or her team will contact you shortly. Jai Shri Radhe Krishna! 🙏</p>
+            <button class="btn-ghost" style="margin-top:1.5rem;" onclick="resetForm()">Send Another Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="map-section">
+    <div class="map-inner">
+      <div class="section-header fade-up" style="margin-bottom:1.5rem;">
+        <div class="section-badge">📍 Location</div>
+        <h2 class="section-title">Find <span>Us Here</span></h2>
+        <div class="golden-divider"></div>
+      </div>
+      <div class="map-container fade-up">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55797.47!2d75.99!3d28.79!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391319af6ce6d3d3%3A0x3b5d5d8ded5e3399!2sBhiwani%2C%20Haryana!5e0!3m2!1sen!2sin!4v1700000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="map-label">
+        <span>📍</span> Kount Road, Mini Bypass, 2nd Floor, Nidhi Mega Market, Bhiwani, Haryana — 127021
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-contact"></div>
+</div>
+
+<!-- ===================== FOOTER TEMPLATE ===================== -->
+<template id="footer-template">
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo" onclick="showPage('home')">
+          <div class="footer-logo-icon">🪷</div>
+          <div class="footer-logo-text">Radhe Krishna MCF</div>
+        </div>
+        <p class="footer-desc">Empowering lives through affordable education, beauty training, and skill development since 2015. Serving Bhiwani, Haryana with love and purpose.</p>
+        <div class="footer-trust-badges">
+          <span class="trust-badge">ISO 9001:2015</span>
+          <span class="trust-badge">MSME Reg.</span>
+          <span class="trust-badge">NITI Aayog</span>
+          <span class="trust-badge">Digital India</span>
+        </div>
+        <div class="footer-socials">
+          <a class="social-icon" href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a class="social-icon" href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="social-icon" href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a class="social-icon" href="https://wa.me/919138141777" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a class="footer-link" onclick="showPage('home')">Home</a>
+          <a class="footer-link" onclick="showPage('about')">About Us</a>
+          <a class="footer-link" onclick="showPage('faculty')">Faculty</a>
+          <a class="footer-link" onclick="showPage('contact')">Contact Us</a>
+          <a class="footer-link" onclick="showPage('contact')">Enroll Now</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Our Courses</h4>
+        <div class="footer-links">
+          <a class="footer-link" onclick="showPage('home')">Computer Learning</a>
+          <a class="footer-link" onclick="showPage('home')">Beauty Parlor</a>
+          <a class="footer-link" onclick="showPage('home')">Swing Machine</a>
+          <a class="footer-link" onclick="showPage('home')">Skill Development</a>
+          <a class="footer-link" onclick="showPage('home')">Women Empowerment</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Kount Road, Mini Bypass, 2nd Floor, Nidhi Mega Market, Bhiwani, Haryana</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <a href="tel:+919138141777">+91 91381 41777</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <a href="mailto:radhekrishnamcf@gmail.com">radhekrishnamcf@gmail.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-clock"></i>
+          <span>Mon–Sat: 9:00 AM – 6:00 PM</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <a onclick="showPage('home')">Radhe Krishna Mother Care Foundation</a>. All Rights Reserved.</p>
+      <p class="footer-dev">🪷 Jai Shri Radhe Krishna</p>
+    </div>
+  </footer>
+</template>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+// ============================================
+// PAGE SWITCHING
+// ============================================
+function showPage(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target
+  const target = document.getElementById('page-' + pageId);
+  if (target) {
+    target.classList.add('active');
+    // Inject footer if not done
+    const footerSlot = target.querySelector('[id^="footer-"]');
+    if (footerSlot && !footerSlot.hasChildNodes()) {
+      const tmpl = document.getElementById('footer-template');
+      footerSlot.appendChild(tmpl.content.cloneNode(true));
+    }
+  }
+  // Update nav
+  document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(l => l.classList.remove('active'));
+  const activeLink = document.getElementById('nav-' + pageId);
+  if (activeLink) activeLink.classList.add('active');
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Trigger animations
+  setTimeout(triggerScrollAnimations, 100);
+  // Re-run counters on home
+  if (pageId === 'home') setTimeout(animateCounters, 300);
+}
+
+// ============================================
+// NAVBAR SCROLL
+// ============================================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 40) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+  triggerScrollAnimations();
+});
+
+// ============================================
+// HAMBURGER MENU
+// ============================================
+function toggleMenu() {
+  const hb = document.getElementById('hamburger');
+  const mm = document.getElementById('mobileMenu');
+  hb.classList.toggle('open');
+  mm.classList.toggle('open');
+}
+
+// ============================================
+// SCROLL ANIMATIONS (IntersectionObserver)
+// ============================================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+function triggerScrollAnimations() {
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(el => {
+    observer.observe(el);
+  });
+}
+// Initial trigger
+setTimeout(triggerScrollAnimations, 200);
+
+// ============================================
+// COUNTER ANIMATION
+// ============================================
+function animateCounters() {
+  const counters = document.querySelectorAll('.stat-number[data-target]');
+  counters.forEach(counter => {
+    const target = parseInt(counter.getAttribute('data-target'));
+    const suffix = target >= 500 ? '+' : (target >= 7 ? '+' : '');
+    let current = 0;
+    const step = Math.max(1, Math.floor(target / 60));
+    counter.textContent = '0';
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(interval);
+        counter.textContent = target + (target > 2 ? '+' : '');
+      } else {
+        counter.textContent = current + (current > 2 ? '+' : '');
+      }
+    }, 25);
+  });
+}
+// Run on load
+setTimeout(animateCounters, 500);
+
+// ============================================
+// FORM VALIDATION & SUBMISSION
+// ============================================
+function submitForm() {
+  let valid = true;
+
+  const name = document.getElementById('fname');
+  const nameErr = document.getElementById('fname-err');
+  const phone = document.getElementById('fphone');
+  const phoneErr = document.getElementById('fphone-err');
+
+  // Validate name
+  if (!name.value.trim() || name.value.trim().length < 2) {
+    name.classList.add('error');
+    nameErr.classList.add('show');
+    valid = false;
+  } else {
+    name.classList.remove('error');
+    nameErr.classList.remove('show');
+  }
+
+  // Validate phone
+  const phoneVal = phone.value.trim().replace(/\s/g, '');
+  if (!phoneVal || phoneVal.length < 10 || !/^\+?[\d\s\-]{10,15}$/.test(phone.value)) {
+    phone.classList.add('error');
+    phoneErr.classList.add('show');
+    valid = false;
+  } else {
+    phone.classList.remove('error');
+    phoneErr.classList.remove('show');
+  }
+
+  if (valid) {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+    showToast('🌸 Message sent! We\'ll reach out soon.');
+  }
+}
+
+function resetForm() {
+  document.getElementById('contactForm').style.display = 'block';
+  document.getElementById('formSuccess').classList.remove('show');
+  document.getElementById('fname').value = '';
+  document.getElementById('fphone').value = '';
+  document.getElementById('femail').value = '';
+  document.getElementById('fcourse').value = '';
+  document.getElementById('fmessage').value = '';
+}
+
+// ============================================
+// TOAST NOTIFICATION
+// ============================================
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  toastMsg.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ============================================
+// INIT — Inject footer on home
+// ============================================
+(function init() {
+  const homeFooter = document.getElementById('footer-home');
+  const tmpl = document.getElementById('footer-template');
+  if (homeFooter && tmpl) {
+    homeFooter.appendChild(tmpl.content.cloneNode(true));
+  }
+  triggerScrollAnimations();
+})();
+</script>
+</body>
+</html>
